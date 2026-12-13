@@ -14,10 +14,7 @@ export const BRAND_ASSETS = {
   sitePortraits: {
     suiteInspection: '/assets/aistudio/FB_IMG_1796167366894_f8a483ab.jpg',
     dressingRoom: '/assets/aistudio/FB_IMG_1796167358191_3a874e93.jpg',
-    villaEntry: '/assets/aistudio/FB_IMG_1796167387520_c868acd5.jpg',
-    rooftopDetail: '/assets/aistudio/FB_IMG_1796167385097_e1493359.jpg',
-    medicalAtrium: '/assets/aistudio/FB_IMG_1796167374072_dc9fbfd9.jpg',
-    medicalReception: '/assets/aistudio/FB_IMG_1796167376755_008e968d.jpg',
+    lounge: '/portfolio/designer-lounge.jpg',
   },
 } as const;
 
@@ -35,57 +32,29 @@ export const HERO_SLIDES: HeroSlide[] = [
     id: 'slide-1',
     image: '/assets/aistudio/FB_IMG_1796167417277_2fc3c6ed.jpg',
     projectSlug: 'horizon-open-plan-residence',
-    caption: {
-      en: 'Horizon Open-Plan Residence — Dual Lounge & Fireplace Axis',
-      ar: 'شقة هورايزون المفتوحة — محور المعيشة والمدفأة',
-    },
-    status: {
-      en: '3D Architectural Visualization',
-      ar: 'تصور معماري ثلاثي الأبعاد',
-    },
-    objectPosition: 'center center',
+    caption: { en: 'Open-plan living and dining', ar: 'المعيشة والسفرة في مساحة مفتوحة' },
+    status: { en: '3D visualization', ar: 'تصور ثلاثي الأبعاد' },
   },
   {
     id: 'slide-2',
-    image: '/assets/aistudio/FB_IMG_1796167369429_34fd4ebe.jpg',
-    projectSlug: 'private-master-suite',
-    caption: {
-      en: 'Private Master Suite — Custom Millwork & Ambient Illumination',
-      ar: 'الجناح الرئيسي الخاص — أعمال النجارة والإضاءة المعمارية',
-    },
-    status: {
-      en: 'Completed Project',
-      ar: 'مشروع منفذ',
-    },
-    objectPosition: 'center center',
+    image: '/portfolio/staircase.jpg',
+    projectSlug: 'living-and-dining',
+    caption: { en: 'The staircase and entrance', ar: 'الدرج والمدخل' },
+    status: { en: 'Completed project', ar: 'مشروع منفذ' },
   },
   {
     id: 'slide-3',
-    image: '/assets/aistudio/FB_IMG_1796167460645_1481a5b4.jpg',
-    projectSlug: 'monolithic-stone-walnut-bath',
-    caption: {
-      en: 'Monolithic Stone & Walnut Bath — Architectural Sanctuary',
-      ar: 'حمّام الحجر وخشب الجوز — ملاذ معماري هادئ',
-    },
-    status: {
-      en: '3D Architectural Visualization',
-      ar: 'تصور معماري ثلاثي الأبعاد',
-    },
-    objectPosition: 'center center',
+    image: '/portfolio/salon-reception.jpg',
+    projectSlug: 'salon-interior',
+    caption: { en: 'Salon reception', ar: 'استقبال الصالون' },
+    status: { en: '3D visualization', ar: 'تصور ثلاثي الأبعاد' },
   },
   {
     id: 'slide-4',
-    image: '/assets/aistudio/FB_IMG_1796167442852_85686c51.jpg',
-    projectSlug: 'horizon-open-plan-residence',
-    caption: {
-      en: 'Horizon Open-Plan Residence — Slatted Walnut & Linear Hearth',
-      ar: 'شقة هورايزون المفتوحة — جدار الجوز المضلع والمدفأة الخطية',
-    },
-    status: {
-      en: '3D Architectural Visualization',
-      ar: 'تصور معماري ثلاثي الأبعاد',
-    },
-    objectPosition: 'center center',
+    image: '/portfolio/garden-pool.jpg',
+    projectSlug: 'private-limestone-villa',
+    caption: { en: 'Pool and garden', ar: 'المسبح والحديقة' },
+    status: { en: 'Photo collection', ar: 'مجموعة صور' },
   },
 ];
 
@@ -262,8 +231,8 @@ export const TRANSFORMATION_STUDIES: TransformationStudy[] = [
     id: 'study-horizon-lounge',
     projectSlug: 'horizon-open-plan-residence',
     title: {
-      en: 'Horizon Residence — Open-Plan Volume',
-      ar: 'شقة هورايزون — الفراغ المفتوح',
+      en: 'Open-plan apartment',
+      ar: 'شقة بتصميم مفتوح',
     },
     subtitle: {
       en: 'Spatial Composition & Warm Material Layering',
@@ -280,8 +249,8 @@ export const TRANSFORMATION_STUDIES: TransformationStudy[] = [
     afterImage: '/assets/aistudio/FB_IMG_1796167442852_85686c51.jpg',
     mode: 'draft-to-realization',
     note: {
-      en: 'CMS-ready comparison slot: swap in raw site before-and-after photography anytime inside data/site.ts.',
-      ar: 'مساحة مقارنة جاهزة للتحديث: يمكن استبدالها بصور الموقع قبل وبعد التنفيذ مباشرة من ملف البيانات.',
+      en: 'Compare the fireplace outline with its finished surfaces.',
+      ar: 'قارن خطوط المدفأة بتفاصيل التشطيب.',
     },
   },
 ];

@@ -35,7 +35,7 @@ export const services: ServiceItem[] = [
       { en: 'Lighting & Ceiling Design', ar: 'تصميم الإضاءة والأسقف' },
       { en: 'Custom Joinery & Wall Elevations', ar: 'تفاصيل النجارة والواجهات الداخلية' },
     ],
-    previewImage: '/assets/aistudio/FB_IMG_1796167369429_34fd4ebe.jpg',
+    previewImage: '/portfolio/vanity.jpg',
   },
   {
     id: 'space-planning',
@@ -57,7 +57,7 @@ export const services: ServiceItem[] = [
       { en: 'Furniture & Circulation Layouts', ar: 'مخططات توزيع الأثاث والحركة' },
       { en: 'Demolition & Partition Plans', ar: 'مخططات التعديل المعماري والقواطع' },
     ],
-    previewImage: '/assets/aistudio/FB_IMG_1796167417277_2fc3c6ed.jpg',
+    previewImage: '/assets/aistudio/FB_IMG_1796167425153_c34fb360.jpg',
   },
   {
     id: 'architectural-design',
@@ -79,7 +79,7 @@ export const services: ServiceItem[] = [
       { en: 'Architectural Metalwork & Gates', ar: 'تفاصيل الأعمال المعدنية والمداخل' },
       { en: 'Exterior Material Specification', ar: 'توصيف خامات الواجهات الخارجية' },
     ],
-    previewImage: '/assets/aistudio/FB_IMG_1796167387520_c868acd5.jpg',
+    previewImage: '/portfolio/garden-facade.jpg',
   },
   {
     id: '3d-visualization',
@@ -101,7 +101,7 @@ export const services: ServiceItem[] = [
       { en: 'Day & Night Lighting Scenarios', ar: 'سيناريوهات الإضاءة النهارية والليلية' },
       { en: 'Detail Close-Ups for Millwork & Wet Zones', ar: 'لقطات تفصيلية للنجارة والحمامات' },
     ],
-    previewImage: '/assets/aistudio/FB_IMG_1796167442852_85686c51.jpg',
+    previewImage: '/assets/aistudio/FB_IMG_1796167408159_6a6481e3.jpg',
   },
   {
     id: 'finishing-execution',
@@ -123,7 +123,7 @@ export const services: ServiceItem[] = [
       { en: 'On-Site Quality Supervision', ar: 'الإشراف الميداني وضبط الجودة' },
       { en: 'Turnkey Handover Management', ar: 'إدارة المشروع حتى التسليم النهائي' },
     ],
-    previewImage: '/assets/aistudio/FB_IMG_1796167358191_3a874e93.jpg',
+    previewImage: '/portfolio/dining-table.jpg',
   },
   {
     id: 'furniture-material-selection',
@@ -145,7 +145,7 @@ export const services: ServiceItem[] = [
       { en: 'Bespoke Furniture & Textile Curation', ar: 'تنسيق الأثاث الخاص والمنسوجات' },
       { en: 'Architectural Lighting & Hardware Selection', ar: 'اختيار وحدات الإضاءة والإكسسوارات' },
     ],
-    previewImage: '/assets/aistudio/FB_IMG_1796167460645_1481a5b4.jpg',
+    previewImage: '/portfolio/emerald-seating.jpg',
   },
   {
     id: 'design-consultation',
@@ -167,6 +167,6 @@ export const services: ServiceItem[] = [
       { en: 'Material & Lighting Guidance', ar: 'توجيه الخامات والإضاءة' },
       { en: 'Execution Roadmap Advice', ar: 'توصيات مراحل التنفيذ' },
     ],
-    previewImage: '/assets/aistudio/FB_IMG_1796167378911_5071ede4.jpg',
+    previewImage: '/portfolio/green-kitchen.jpg',
   },
 ];

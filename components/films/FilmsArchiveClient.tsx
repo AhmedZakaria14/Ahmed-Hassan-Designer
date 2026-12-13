@@ -19,12 +19,7 @@ export function FilmsArchiveClient() {
   const [filter, setFilter] = useState<FilmCategory | 'all'>('all');
   const [activeFilm, setActiveFilm] = useState<FilmItem | null>(null);
 
-  const categories: FilmCategory[] = [
-    'walkthrough',
-    'completed',
-    'concept',
-    'behind-the-scenes',
-  ];
+  const categories = Array.from(new Set(films.map((film) => film.category)));
 
   const visibleFilms = useMemo(() => {
     if (filter === 'all') return films;
@@ -92,7 +87,7 @@ export function FilmsArchiveClient() {
             return (
               <article
                 key={film.id}
-                className={isLandscape ? 'lg:col-span-8' : 'lg:col-span-4'}
+                className="lg:col-span-6"
               >
                 <ImageMaskReveal delay={(idx % 2) * 0.08}>
                   <button

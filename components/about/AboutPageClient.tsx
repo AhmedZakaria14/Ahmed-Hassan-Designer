@@ -40,27 +40,9 @@ export function AboutPageClient() {
       aspect: 'aspect-[16/10]',
     },
     {
-      src: BRAND_ASSETS.sitePortraits.villaEntry,
-      alt:
-        locale === 'ar'
-          ? 'المهندس أحمد حسن أمام واجهة فيلا الحجر الطبيعي خلال التنفيذ'
-          : 'Eng. Ahmed Hassan on site at the limestone villa facade and wrought-iron entrance',
-      caption:
-        locale === 'ar'
-          ? '٠٣ — الإشراف الميداني على واجهة الحجر الطبيعي وبوابة المدخل لفيلا خاصة'
-          : '03 — On-site supervision of carved limestone facade and entry metalwork.',
-      aspect: 'aspect-[4/5]',
-    },
-    {
-      src: BRAND_ASSETS.sitePortraits.medicalAtrium,
-      alt:
-        locale === 'ar'
-          ? 'المهندس أحمد حسن في البهو الرئيسي للمركز الطبي'
-          : 'Eng. Ahmed Hassan in the double-height curved atrium of the medical center',
-      caption:
-        locale === 'ar'
-          ? '٠٤ — جولة ميدانية في البهو المزدوج للمركز الطبي المنفذ'
-          : '04 — Site walkthrough across the completed double-height medical center atrium.',
+      src: BRAND_ASSETS.sitePortraits.lounge,
+      alt: locale === 'ar' ? 'أحمد حسن في غرفة المعيشة' : 'Ahmed Hassan in the living room',
+      caption: locale === 'ar' ? '٠٣ — جلسة المعيشة' : '03 — Living room seating',
       aspect: 'aspect-[16/10]',
     },
   ];
@@ -207,7 +189,7 @@ export function AboutPageClient() {
               <figure
                 key={item.src}
                 className={
-                  idx === 0 || idx === 2 ? 'lg:col-span-5' : 'lg:col-span-7 lg:mt-16'
+                  idx === 2 ? 'lg:col-span-8 lg:col-start-3' : idx === 0 ? 'lg:col-span-5' : 'lg:col-span-7 lg:mt-16'
                 }
               >
                 <ImageMaskReveal delay={(idx % 2) * 0.08}>

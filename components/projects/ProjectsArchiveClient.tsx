@@ -31,7 +31,7 @@ export function ProjectsArchiveClient() {
     });
   }, [selectedCategory, selectedStatus]);
 
-  const statuses: ProjectStatus[] = ['completed', 'execution', 'visualization'];
+  const statuses: ProjectStatus[] = ['completed', 'collection', 'visualization'];
 
   return (
     <div className="bg-[#0A0A0A] pt-32 pb-28 lg:pt-40 lg:pb-36">
@@ -145,20 +145,14 @@ export function ProjectsArchiveClient() {
           <motion.div layout className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-20">
             <AnimatePresence mode="popLayout">
               {filtered.map((project, idx) => {
-                // Alternating asymmetric editorial spans & aspect ratios
-                const pattern = idx % 4;
-                const colSpan =
-                  pattern === 0
-                    ? 'lg:col-span-7'
-                    : pattern === 1
-                      ? 'lg:col-span-5 lg:mt-20'
-                      : pattern === 2
-                        ? 'lg:col-span-5'
-                        : 'lg:col-span-7 lg:mt-16';
-                const aspect =
-                  pattern === 0 || pattern === 3
-                    ? 'aspect-[16/10]'
-                    : 'aspect-[4/5]';
+                // Give landscape covers more room when paired with a portrait.
+                const portrait = project.coverOrientation === 'portrait';
+                const partner = filtered[idx % 2 ? idx - 1 : idx + 1];
+                const mixed = partner && partner.coverOrientation !== project.coverOrientation;
+                const colSpan = mixed
+                  ? portrait ? 'lg:col-span-5' : 'lg:col-span-7 lg:mt-16'
+                  : partner ? 'lg:col-span-6' : 'lg:col-span-6 lg:col-start-4';
+                const aspect = portrait ? 'aspect-[4/5]' : 'aspect-[16/10]';
 
                 return (
                   <motion.article
@@ -176,7 +170,7 @@ export function ProjectsArchiveClient() {
                           src={project.heroImage}
                           alt={pick(project.title)}
                           sizes={
-                            pattern === 0 || pattern === 3
+                            !portrait
                               ? '(max-width: 1024px) 100vw, 58vw'
                               : '(max-width: 1024px) 100vw, 42vw'
                           }

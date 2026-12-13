@@ -4,7 +4,7 @@ import { ProjectsArchiveClient } from '@/components/projects/ProjectsArchiveClie
 export const metadata: Metadata = {
   title: 'Projects Archive',
   description:
-    'Explore completed residential interiors, commercial healthcare architecture, site executions, and 3D visualizations by Ahmed Hassan Designs.',
+    'Explore living spaces, bedrooms, salon interiors, terraces and villa exteriors by Ahmed Hassan Designs.',
   alternates: {
     canonical: '/projects',
     languages: {

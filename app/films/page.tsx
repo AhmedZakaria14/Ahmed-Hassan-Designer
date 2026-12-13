@@ -4,7 +4,7 @@ import { FilmsArchiveClient } from '@/components/films/FilmsArchiveClient';
 export const metadata: Metadata = {
   title: 'Architectural Films',
   description:
-    'Architectural walkthroughs, completed lighting studies, and behind-the-scenes site execution reels by Ahmed Hassan Designs.',
+    'Two short walkthroughs of living room and bedroom interiors by Ahmed Hassan Designs.',
   alternates: {
     canonical: '/films',
     languages: {

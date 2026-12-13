@@ -48,6 +48,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
     if (!film) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (film.videoUrl) return;
       if (e.key === ' ') {
         e.preventDefault();
         setPlayback((prev) => {

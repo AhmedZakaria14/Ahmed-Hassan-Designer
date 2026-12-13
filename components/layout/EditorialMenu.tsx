@@ -50,7 +50,7 @@ const MENU_ITEMS = [
     href: '/contact',
     key: 'contact' as const,
     num: '06',
-    preview: '/assets/aistudio/FB_IMG_1796167387520_c868acd5.jpg',
+    preview: '/portfolio/entry-mirrors.jpg',
   },
 ];
 

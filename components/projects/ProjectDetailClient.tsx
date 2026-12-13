@@ -85,7 +85,7 @@ export function ProjectDetailClient({
             priority
             sizes="100vw"
             referrerPolicy="no-referrer"
-            className="object-cover"
+            className={project.coverOrientation === 'portrait' ? 'object-cover md:object-contain md:object-right rtl:md:object-left' : 'object-cover'}
           />
         </ParallaxFrame>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-[#0A0A0A]/55" />
@@ -256,19 +256,11 @@ export function ProjectDetailClient({
 
           <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
             {project.gallery.map((img, idx) => {
-              const isFullWidth = img.orientation === 'landscape' && idx % 3 === 0;
-              const colClass = isFullWidth
-                ? 'lg:col-span-12'
-                : img.orientation === 'portrait'
-                  ? 'lg:col-span-6'
-                  : 'lg:col-span-6';
-              const aspectClass = isFullWidth
-                ? 'aspect-[16/9]'
-                : img.orientation === 'portrait'
-                  ? 'aspect-[4/5]'
-                  : img.orientation === 'square'
-                    ? 'aspect-[4/3]'
-                    : 'aspect-[16/10]';
+              const isFullWidth = project.gallery.length % 2 === 1 && idx === 0;
+              const colClass = isFullWidth ? 'lg:col-span-12' : 'lg:col-span-6';
+              const aspectClass = img.orientation === 'portrait'
+                ? 'aspect-[4/5]'
+                : img.orientation === 'square' ? 'aspect-square' : 'aspect-[3/2]';
 
               return (
                 <figure key={img.src} className={colClass}>
@@ -290,9 +282,9 @@ export function ProjectDetailClient({
                       </span>
                     </button>
                   </ImageMaskReveal>
-                  {img.caption && (
+                  {(img.caption || img.alt) && (
                     <figcaption className="mt-3 text-xs italic font-serif text-[#777570]">
-                      {pick(img.caption)}
+                      {pick(img.caption ?? img.alt)}
                     </figcaption>
                   )}
                 </figure>

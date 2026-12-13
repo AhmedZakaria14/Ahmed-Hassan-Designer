@@ -13,8 +13,8 @@ export function FeaturedFilmsSection() {
   const { t, pick } = useLanguage();
   const [activeFilm, setActiveFilm] = useState<FilmItem | null>(null);
 
-  const landscapeFilm = films[0];
-  const portraitFilm = films[1];
+  const firstFilm = films[0];
+  const secondFilm = films[1];
 
   return (
     <section className="bg-[#0A0A0A] py-24 lg:py-36">
@@ -41,21 +41,21 @@ export function FeaturedFilmsSection() {
           </Link>
         </Reveal>
 
-        {/* Landscape + Vertical Film Asymmetric Pairing */}
+        {/* Project walkthroughs */}
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          {landscapeFilm && (
-            <div className="lg:col-span-8">
+          {firstFilm && (
+            <div className="lg:col-span-6">
               <ImageMaskReveal>
                 <button
                   type="button"
-                  onClick={() => setActiveFilm(landscapeFilm)}
+                  onClick={() => setActiveFilm(firstFilm)}
                   data-cursor="Play"
                   className="group relative block w-full aspect-[16/9] overflow-hidden bg-[#141414] text-start"
                 >
                   <ArchitecturalImage
-                    src={landscapeFilm.poster}
-                    alt={pick(landscapeFilm.title)}
-                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    src={firstFilm.poster}
+                    alt={pick(firstFilm.title)}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-[#0A0A0A]/20 to-transparent" />
@@ -70,34 +70,34 @@ export function FeaturedFilmsSection() {
                   <div className="absolute bottom-5 inset-x-6 flex items-end justify-between gap-4">
                     <div>
                       <p className="text-[11px] tracking-[0.2em] uppercase text-[#B3AA9A]">
-                        {pick(FILM_CATEGORY_LABELS[landscapeFilm.category])} · {landscapeFilm.duration}
+                        {pick(FILM_CATEGORY_LABELS[firstFilm.category])} · {firstFilm.duration}
                       </p>
                       <h3 className="mt-1.5 font-serif text-xl sm:text-3xl font-light text-[#EDEAE4]">
-                        {pick(landscapeFilm.title)}
+                        {pick(firstFilm.title)}
                       </h3>
                     </div>
                   </div>
                 </button>
               </ImageMaskReveal>
               <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#777570]">
-                {pick(landscapeFilm.description)}
+                {pick(firstFilm.description)}
               </p>
             </div>
           )}
 
-          {portraitFilm && (
-            <div className="lg:col-span-4">
+          {secondFilm && (
+            <div className="lg:col-span-6">
               <ImageMaskReveal delay={0.1}>
                 <button
                   type="button"
-                  onClick={() => setActiveFilm(portraitFilm)}
+                  onClick={() => setActiveFilm(secondFilm)}
                   data-cursor="Play"
-                  className="group relative block w-full aspect-[3/4] overflow-hidden bg-[#141414] text-start"
+                  className="group relative block w-full aspect-[16/9] overflow-hidden bg-[#141414] text-start"
                 >
                   <ArchitecturalImage
-                    src={portraitFilm.poster}
-                    alt={pick(portraitFilm.title)}
-                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    src={secondFilm.poster}
+                    alt={pick(secondFilm.title)}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/85 via-[#0A0A0A]/20 to-transparent" />
@@ -110,16 +110,16 @@ export function FeaturedFilmsSection() {
 
                   <div className="absolute bottom-5 inset-x-5">
                     <p className="text-[11px] tracking-[0.2em] uppercase text-[#B3AA9A]">
-                      {pick(FILM_CATEGORY_LABELS[portraitFilm.category])} · {portraitFilm.duration}
+                      {pick(FILM_CATEGORY_LABELS[secondFilm.category])} · {secondFilm.duration}
                     </p>
                     <h3 className="mt-1.5 font-serif text-xl sm:text-2xl font-light text-[#EDEAE4]">
-                      {pick(portraitFilm.title)}
+                      {pick(secondFilm.title)}
                     </h3>
                   </div>
                 </button>
               </ImageMaskReveal>
               <p className="mt-4 text-sm leading-relaxed text-[#777570]">
-                {pick(portraitFilm.subtitle)}
+                {pick(secondFilm.subtitle)}
               </p>
             </div>
           )}
