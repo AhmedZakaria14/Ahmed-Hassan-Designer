@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
-import { defaults } from "@/data/defaults";
+import { defaults, siteContent } from "@/data/defaults";
 import { apikey, base, manager } from "@/lib/studio";
 
 const labels: Record<string, string> = {
@@ -154,7 +154,7 @@ export default function Editor() {
     }
     const row = await db.from("ah_content").select().eq("id", 1).single();
     if (row.error) throw Error("تعذر تحميل المحتوى");
-    setDoc({ ...defaults, ...row.data.body });
+    setDoc(siteContent(row.data.body));
     setRev(row.data.revision);
   }
   async function save() {
@@ -501,7 +501,7 @@ export default function Editor() {
                         .eq("revision", id)
                         .single();
                       if (r.error) throw Error("تعذر استرجاع النسخة");
-                      setDoc({ ...defaults, ...r.data.body });
+                      setDoc(siteContent(r.data.body));
                       mark(true);
                       versions([]);
                     });

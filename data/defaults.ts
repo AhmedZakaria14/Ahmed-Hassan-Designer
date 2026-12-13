@@ -41,3 +41,21 @@ export const defaults = {
   additionalText,
 };
 export type Content = typeof defaults;
+
+// Discard obsolete editor hints from existing snapshots and restored revisions.
+export function siteContent(saved: Partial<Content>): Content {
+  const content = structuredClone({ ...defaults, ...saved });
+  for (const lang of ['ar', 'en'] as const) {
+    const { contactPage, servicesPage, sections } = content.DICTIONARY[lang];
+    Reflect.deleteProperty(contactPage, 'directChannelsNote');
+    Reflect.deleteProperty(contactPage, 'notConfiguredYet');
+    Reflect.deleteProperty(servicesPage, 'pendingNote');
+    Object.assign(sections, { expertiseSubtitle: sections.expertiseSubtitle
+      .replace(/^Proposed Studio Disciplines/, 'Studio Disciplines')
+      .replace(/^تخصصات الاستوديو المقترحة/, 'تخصصات الاستوديو') });
+  }
+  for (const channel of content.STUDIO_CONTACT.channels) {
+    Reflect.deleteProperty(channel, 'placeholderNote');
+  }
+  return content;
+}

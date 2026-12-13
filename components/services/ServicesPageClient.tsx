@@ -30,7 +30,6 @@ export function ServicesPageClient() {
               {t.servicesPage.lead}
             </p>
           </div>
-          <p className="mt-6 text-xs text-[#777570]">{t.servicesPage.pendingNote}</p>
         </Reveal>
 
         {/* Alternating Architectural Discipline Monographs */}

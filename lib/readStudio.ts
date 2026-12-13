@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { cache } from "react";
-import { defaults } from "@/data/defaults";
+import { defaults, siteContent } from "@/data/defaults";
 import { base, apikey, endpoint } from "./studio";
 export const readStudio = cache(async () => {
   await connection();
@@ -13,7 +13,7 @@ export const readStudio = cache(async () => {
     if (!res.ok) throw Error(String(res.status));
     const [row] = await res.json();
     return {
-      body: { ...defaults, ...row.body } as typeof defaults,
+      body: siteContent(row.body),
       revision: Number(row.revision),
     };
   } catch {

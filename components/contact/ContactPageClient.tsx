@@ -509,7 +509,7 @@ export function ContactPageClient() {
               <div className="mt-8 divide-y divide-[#EDEAE4]/12 border-y border-[#EDEAE4]/12">
                 {STUDIO_CONTACT.channels.map((channel) => {
                   const Icon = getChannelIcon(channel.id);
-                  const isConfigured = Boolean(channel.href && channel.value);
+                  if (!channel.href) return null;
                   const isHighlighted = highlightedChannel === channel.id;
 
                   return (
@@ -528,38 +528,29 @@ export function ContactPageClient() {
                             {pick(channel.label)}
                           </p>
                           <p className="mt-1 text-xs text-[#777570] break-words">
-                            {isConfigured ? channel.value : pick(channel.placeholderNote)}
+                            {channel.value || pick(channel.shortAction)}
                           </p>
                         </div>
                       </div>
 
-                      {isConfigured ? (
-                        <a
-                          href={channel.href}
-                          target={
-                            channel.id === 'phone' || channel.id === 'email'
-                              ? undefined
-                              : '_blank'
-                          }
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1.5 text-xs tracking-[0.18em] uppercase text-[#EDEAE4] transition-colors hover:text-[#B3AA9A] whitespace-nowrap shrink-0"
-                        >
-                          <span>{t.contactPage.openChannel}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} />
-                        </a>
-                      ) : (
-                        <span className="text-[11px] text-[#777570] whitespace-nowrap shrink-0">
-                          {t.contactPage.notConfiguredYet}
-                        </span>
-                      )}
+                      <a
+                        href={channel.href}
+                        target={
+                          channel.id === 'phone' || channel.id === 'email'
+                            ? undefined
+                            : '_blank'
+                        }
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 text-xs tracking-[0.18em] uppercase text-[#EDEAE4] transition-colors hover:text-[#B3AA9A] whitespace-nowrap shrink-0"
+                      >
+                        <span>{t.contactPage.openChannel}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} />
+                      </a>
                     </div>
                   );
                 })}
               </div>
 
-              <p className="mt-6 text-xs leading-relaxed text-[#777570]">
-                {t.contactPage.directChannelsNote}
-              </p>
             </Reveal>
           </div>
         </div>

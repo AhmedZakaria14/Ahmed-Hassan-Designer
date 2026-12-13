@@ -14,7 +14,6 @@ export interface ContactChannel {
   /** Leave empty string until verified studio credentials are added — never fabricated */
   value: string;
   href: string;
-  placeholderNote: LocalizedText;
 }
 
 /**
@@ -40,10 +39,6 @@ export const STUDIO_CONTACT = {
       shortAction: { en: 'Message on WhatsApp', ar: 'تواصل عبر واتساب' },
       value: '',
       href: '',
-      placeholderNote: {
-        en: 'Editable studio WhatsApp — configure in data/contact.ts',
-        ar: 'واتساب المكتب المباشر — يُضبط من ملف data/contact.ts',
-      },
     },
     {
       id: 'instagram',
@@ -51,10 +46,6 @@ export const STUDIO_CONTACT = {
       shortAction: { en: 'Follow on Instagram', ar: 'تابعنا على إنستغرام' },
       value: '',
       href: '',
-      placeholderNote: {
-        en: 'Official Instagram portfolio — configure in data/contact.ts',
-        ar: 'حساب إنستغرام الرسمي — يُضبط من ملف data/contact.ts',
-      },
     },
     {
       id: 'facebook',
@@ -62,10 +53,6 @@ export const STUDIO_CONTACT = {
       shortAction: { en: 'Visit Facebook Page', ar: 'صفحة فيسبوك الرسمية' },
       value: '',
       href: '',
-      placeholderNote: {
-        en: 'Official Facebook page — configure in data/contact.ts',
-        ar: 'صفحة فيسبوك الرسمية — تُضبط من ملف data/contact.ts',
-      },
     },
     {
       id: 'phone',
@@ -73,10 +60,6 @@ export const STUDIO_CONTACT = {
       shortAction: { en: 'Direct Telephone', ar: 'اتصال هاتفي مباشر' },
       value: '',
       href: '',
-      placeholderNote: {
-        en: 'Studio direct telephone — configure in data/contact.ts',
-        ar: 'رقم الهاتف المباشر — يُضبط من ملف data/contact.ts',
-      },
     },
     {
       id: 'email',
@@ -84,10 +67,6 @@ export const STUDIO_CONTACT = {
       shortAction: { en: 'Send an Email', ar: 'أرسل بريداً إلكترونياً' },
       value: '',
       href: '',
-      placeholderNote: {
-        en: 'Official studio email — configure in data/contact.ts',
-        ar: 'البريد الإلكتروني الرسمي — يُضبط من ملف data/contact.ts',
-      },
     },
   ] as ContactChannel[],
 };
