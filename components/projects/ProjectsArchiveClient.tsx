@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -17,6 +18,7 @@ import { ArchitecturalImage } from '@/components/ui/ArchitecturalImage';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function ProjectsArchiveClient() {
+  const { projects, CATEGORY_LABELS, STATUS_LABELS, getActiveCategories } = useStudio();
   const { t, pick } = useLanguage();
   const activeCategories = useMemo(() => getActiveCategories(), []);
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategoryId | 'all'>('all');

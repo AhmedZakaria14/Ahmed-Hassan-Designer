@@ -1,11 +1,10 @@
+import { readStudio } from '@/lib/readStudio';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAdjacentProjects, getProjectBySlug, projects } from '@/data/projects';
 import { ProjectDetailClient } from '@/components/projects/ProjectDetailClient';
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
-}
+
 
 export async function generateMetadata({
   params,
@@ -13,7 +12,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const {projects}=(await readStudio()).body;
+  const project = getProjectBySlug(slug,projects);
   if (!project) {
     return { title: 'Project Not Found' };
   }
@@ -47,11 +47,12 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const {projects}=(await readStudio()).body;
+  const project = getProjectBySlug(slug,projects);
   if (!project) {
     notFound();
   }
 
-  const { previous, next } = getAdjacentProjects(project.slug);
+  const { previous, next } = getAdjacentProjects(project.slug,projects);
   return <ProjectDetailClient project={project} previous={previous} next={next} />;
 }

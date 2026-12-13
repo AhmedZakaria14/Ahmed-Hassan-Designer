@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { projects } from '@/data/projects';
+import { readStudio } from '@/lib/readStudio';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const {projects}=(await readStudio()).body;
   const baseUrl = process.env.APP_URL || 'https://ahmedhassandesigns.com';
   const lastModified = new Date();
 

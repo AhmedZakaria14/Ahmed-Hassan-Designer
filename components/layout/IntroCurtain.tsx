@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -9,6 +10,7 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 const INTRO_SESSION_KEY = 'ahd_intro_shown_v1';
 
 export function IntroCurtain() {
+  const { BRAND_ASSETS } = useStudio();
   const { t } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [visible, setVisible] = useState(false);

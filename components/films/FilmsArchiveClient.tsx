@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -15,6 +16,7 @@ import { FilmPlayerModal } from '@/components/ui/FilmPlayerModal';
 import { ImageMaskReveal, Reveal } from '@/components/ui/Reveal';
 
 export function FilmsArchiveClient() {
+  const { projects, films, FILM_CATEGORY_LABELS } = useStudio();
   const { t, pick } = useLanguage();
   const [filter, setFilter] = useState<FilmCategory | 'all'>('all');
   const [activeFilm, setActiveFilm] = useState<FilmItem | null>(null);

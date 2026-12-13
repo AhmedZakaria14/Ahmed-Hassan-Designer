@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import Link from 'next/link';
@@ -37,6 +38,7 @@ export function SocialLinksRow({
   variant = 'compact',
   onNavigate,
 }: SocialLinksRowProps) {
+  const { STUDIO_CONTACT } = useStudio();
   const { pick } = useLanguage();
 
   return (

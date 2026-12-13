@@ -92,7 +92,7 @@ export const STUDIO_CONTACT = {
   ] as ContactChannel[],
 };
 
-export function buildWhatsAppHref(message: string): string | null {
+export function buildWhatsAppHref(message: string, STUDIO_CONTACT = originalContact): string | null {
   const digits = STUDIO_CONTACT.whatsappDigits.replace(/\D/g, '');
   if (digits) {
     return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
@@ -194,3 +194,5 @@ export const STUDIO_MATERIAL_LIBRARY: StudioMaterialSpecimen[] = [
     projectTitle: { en: 'Villas and terraces', ar: 'فيلات وتراسات' },
   },
 ];
+
+const originalContact = STUDIO_CONTACT;

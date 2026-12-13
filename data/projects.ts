@@ -237,7 +237,7 @@ export const projects: ProjectItem[] = [
 ];
 
 /** Returns ONLY categories that are actively supported by uploaded projects */
-export function getActiveCategories(): ProjectCategoryId[] {
+export function getActiveCategories(projects = originalProjects): ProjectCategoryId[] {
   const present = new Set<ProjectCategoryId>();
   projects.forEach((p) => {
     p.categories.forEach((cat) => present.add(cat));
@@ -254,11 +254,11 @@ export function getActiveCategories(): ProjectCategoryId[] {
   return ordered.filter((c) => present.has(c));
 }
 
-export function getProjectBySlug(slug: string): ProjectItem | undefined {
+export function getProjectBySlug(slug: string, projects = originalProjects): ProjectItem | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-export function getAdjacentProjects(slug: string): {
+export function getAdjacentProjects(slug: string, projects = originalProjects): {
   previous: ProjectItem;
   next: ProjectItem;
 } {
@@ -268,3 +268,5 @@ export function getAdjacentProjects(slug: string): {
   const next = projects[(safeIndex + 1) % projects.length];
   return { previous, next };
 }
+
+const originalProjects = projects;

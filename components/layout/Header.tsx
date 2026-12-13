@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { BRAND_ASSETS } from '@/data/site';
 import { EditorialMenu } from './EditorialMenu';
 
 export function Header() {
+  const { projects, services, films, BRAND_ASSETS } = useStudio();
   const pathname = usePathname();
   const { t, locale, toggleLocale } = useLanguage();
   const [scrolled, setScrolled] = useState(false);

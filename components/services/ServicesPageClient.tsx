@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { ArchitecturalImage } from '@/components/ui/ArchitecturalImage';
 import { ImageMaskReveal, Reveal } from '@/components/ui/Reveal';
 
 export function ServicesPageClient() {
+  const { services, DESIGN_PROCESS } = useStudio();
   const { t, pick } = useLanguage();
 
   return (

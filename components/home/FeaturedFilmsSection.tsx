@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { ImageMaskReveal, Reveal } from '@/components/ui/Reveal';
 import { FilmPlayerModal } from '@/components/ui/FilmPlayerModal';
 
 export function FeaturedFilmsSection() {
+  const { films, FILM_CATEGORY_LABELS } = useStudio();
   const { t, pick } = useLanguage();
   const [activeFilm, setActiveFilm] = useState<FilmItem | null>(null);
 

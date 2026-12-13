@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import Link from 'next/link';
@@ -9,6 +10,7 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 import { ImageMaskReveal, Reveal } from '@/components/ui/Reveal';
 
 export function DesignerProfileSection() {
+  const { BRAND_ASSETS } = useStudio();
   const { t } = useLanguage();
 
   return (

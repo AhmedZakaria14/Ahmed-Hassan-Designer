@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -9,6 +10,7 @@ import { BeforeAfterSlider } from '@/components/ui/BeforeAfterSlider';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function TransformationsSection() {
+  const { projects, TRANSFORMATION_STUDIES } = useStudio();
   const { t, pick } = useLanguage();
   const [selectedId, setSelectedId] = useState(TRANSFORMATION_STUDIES[0].id);
 

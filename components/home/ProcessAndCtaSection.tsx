@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import Link from 'next/link';
@@ -9,6 +10,7 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function ProcessAndCtaSection() {
+  const { DESIGN_PROCESS, ctaImage } = useStudio();
   const { t, pick } = useLanguage();
 
   return (
@@ -63,7 +65,7 @@ export function ProcessAndCtaSection() {
       <section className="relative overflow-hidden bg-[#121212] py-28 lg:py-40 hairline-t">
         <div className="absolute inset-0 opacity-28">
           <Image
-            src="/assets/aistudio/FB_IMG_1796167410049_7ea2c447.jpg"
+            src={ctaImage}
             alt="Ahmed Hassan Designs Interior Perspective"
             fill
             sizes="100vw"

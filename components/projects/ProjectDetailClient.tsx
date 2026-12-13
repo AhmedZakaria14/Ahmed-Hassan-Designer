@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -37,6 +38,7 @@ export function ProjectDetailClient({
   previous,
   next,
 }: ProjectDetailClientProps) {
+  const { projects, films, CATEGORY_LABELS, STATUS_LABELS, additionalText } = useStudio();
   const { t, pick, locale } = useLanguage();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [activeFilm, setActiveFilm] = useState<FilmItem | null>(null);
@@ -112,12 +114,8 @@ export function ProjectDetailClient({
               )}
               <span>
                 {shared
-                  ? locale === 'ar'
-                    ? 'تم نسخ الرابط'
-                    : 'Link Copied'
-                  : locale === 'ar'
-                    ? 'مشاركة المشروع'
-                    : 'Share'}
+                  ? additionalText.ProjectDetailClient21[locale]
+                  : additionalText.ProjectDetailClient22[locale]}
               </span>
             </button>
           </div>

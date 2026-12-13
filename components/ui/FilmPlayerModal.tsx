@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -15,6 +16,7 @@ interface FilmPlayerModalProps {
 }
 
 export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
+  const { projects, films, FILM_CATEGORY_LABELS } = useStudio();
   const { t, pick } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [playback, setPlayback] = useState<{

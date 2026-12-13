@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -15,46 +16,10 @@ interface EditorialMenuProps {
   onClose: () => void;
 }
 
-const MENU_ITEMS = [
-  {
-    href: '/',
-    key: 'home' as const,
-    num: '01',
-    preview: '/assets/aistudio/FB_IMG_1796167417277_2fc3c6ed.jpg',
-  },
-  {
-    href: '/projects',
-    key: 'projects' as const,
-    num: '02',
-    preview: '/assets/aistudio/FB_IMG_1796167369429_34fd4ebe.jpg',
-  },
-  {
-    href: '/films',
-    key: 'films' as const,
-    num: '03',
-    preview: '/assets/aistudio/FB_IMG_1796167371713_6750d353.jpg',
-  },
-  {
-    href: '/services',
-    key: 'services' as const,
-    num: '04',
-    preview: '/assets/aistudio/FB_IMG_1796167460645_1481a5b4.jpg',
-  },
-  {
-    href: '/about',
-    key: 'about' as const,
-    num: '05',
-    preview: BRAND_ASSETS.founderPortrait,
-  },
-  {
-    href: '/contact',
-    key: 'contact' as const,
-    num: '06',
-    preview: '/portfolio/entry-mirrors.jpg',
-  },
-];
+
 
 export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
+  const { BRAND_ASSETS, MENU_ITEMS, additionalText } = useStudio();
   const pathname = usePathname();
   const { t, locale, toggleLocale } = useLanguage();
   const [hoveredPreview, setHoveredPreview] = useState(MENU_ITEMS[0].preview);
@@ -213,7 +178,7 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
           <div className="shrink-0 px-4 sm:px-6 md:px-12 py-4 hairline-t bg-[#0A0A0A]">
             <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span className="text-[11px] tracking-[0.22em] uppercase text-[#777570]">
-                {locale === 'ar' ? 'تواصل مباشر والسوشيال ميديا' : 'Direct & Social Channels'}
+                {additionalText.EditorialMenu10[locale]}
               </span>
               <SocialLinksRow variant="compact" onNavigate={onClose} />
             </div>

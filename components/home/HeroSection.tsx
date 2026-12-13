@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -9,6 +10,7 @@ import { HERO_SLIDES } from '@/data/site';
 import { useLanguage } from '@/components/providers/LanguageProvider';
 
 export function HeroSection() {
+  const { projects, HERO_SLIDES } = useStudio();
   const { t, pick } = useLanguage();
   const prefersReduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);

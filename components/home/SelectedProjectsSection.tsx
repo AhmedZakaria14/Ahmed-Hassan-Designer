@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import Link from 'next/link';
@@ -9,6 +10,7 @@ import { ArchitecturalImage } from '@/components/ui/ArchitecturalImage';
 import { ImageMaskReveal, Reveal } from '@/components/ui/Reveal';
 
 export function SelectedProjectsSection() {
+  const { projects, CATEGORY_LABELS, STATUS_LABELS } = useStudio();
   const { t, pick } = useLanguage();
   const featured = projects.filter((p) => p.featured).slice(0, 4);
 

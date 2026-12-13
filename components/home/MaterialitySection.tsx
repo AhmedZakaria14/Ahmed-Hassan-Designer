@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function MaterialitySection() {
+  const { projects, STUDIO_MATERIAL_LIBRARY, additionalText } = useStudio();
   const { locale, pick } = useLanguage();
   const [selectedId, setSelectedId] = useState(STUDIO_MATERIAL_LIBRARY[0].id);
 
@@ -23,18 +25,14 @@ export function MaterialitySection() {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 hairline-b">
           <div>
             <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
-              {locale === 'ar' ? 'مكتبة الخامات والتفاصيل' : 'Studio Material Library'}
+              {additionalText.MaterialitySection11[locale]}
             </p>
             <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-[#EDEAE4] text-balance">
-              {locale === 'ar'
-                ? 'لغة الملمس، الضوء، والحجر الطبيعي'
-                : 'A Tactile Language of Stone, Timber & Light'}
+              {additionalText.MaterialitySection12[locale]}
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#777570]">
-            {locale === 'ar'
-              ? 'اختر أي خامة لاستعراض توظيفها الفعلي داخل مشاريع أحمد حسن ديزاينز.'
-              : 'Select any finish specimen to inspect how it is composed inside Ahmed Hassan Designs commissions.'}
+            {additionalText.MaterialitySection13[locale]}
           </p>
         </Reveal>
 
@@ -122,7 +120,7 @@ export function MaterialitySection() {
                   href={`/projects/${active.projectSlug}`}
                   className="inline-flex min-h-[40px] w-fit items-center gap-2 border border-[#EDEAE4]/35 bg-[#0A0A0A]/60 px-4 py-2 text-[11px] tracking-[0.2em] uppercase text-[#EDEAE4] backdrop-blur-xs transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A] whitespace-nowrap shrink-0"
                 >
-                  <span>{locale === 'ar' ? 'عرض المشروع' : 'Inspect Work'}</span>
+                  <span>{additionalText.MaterialitySection14[locale]}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} />
                 </Link>
               </div>

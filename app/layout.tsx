@@ -1,3 +1,5 @@
+import {Studio} from '@/components/Studio';
+import {readStudio} from '@/lib/readStudio';
 import type { Metadata } from 'next';
 import { Cormorant_Garamond, Manrope, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import './globals.css';
@@ -109,7 +111,7 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
@@ -125,6 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Studio content={(await readStudio()).body} admin={children}>
         <LanguageProvider>
           <ScrollProgress />
           <CustomCursor />
@@ -134,7 +137,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
           <SocialConciergeDock />
-        </LanguageProvider>
+        </LanguageProvider></Studio>
       </body>
     </html>
   );

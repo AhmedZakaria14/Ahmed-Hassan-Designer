@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import { PHILOSOPHY_PILLARS } from '@/data/site';
@@ -6,6 +7,7 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function PhilosophySection() {
+  const { PHILOSOPHY_PILLARS } = useStudio();
   const { t, pick } = useLanguage();
 
   return (

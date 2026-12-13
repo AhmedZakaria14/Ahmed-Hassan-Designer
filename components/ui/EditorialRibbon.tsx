@@ -1,31 +1,14 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useLanguage } from '@/components/providers/LanguageProvider';
 
-const DISCIPLINES = {
-  en: [
-    'Interior Architecture',
-    'Space Planning',
-    '3D Visualization',
-    'Bespoke Joinery',
-    'Architectural Lighting',
-    'Turnkey Execution',
-    'Quiet Luxury',
-  ],
-  ar: [
-    'العمارة الداخلية',
-    'تخطيط الفراغات',
-    'التصور ثلاثي الأبعاد',
-    'النجارة المعمارية الخاصة',
-    'الإضاءة المعمارية',
-    'التنفيذ والتشطيب المتكامل',
-    'الفخامة الهادئة',
-  ],
-};
+
 
 export function EditorialRibbon() {
+  const { DISCIPLINES } = useStudio();
   const { locale } = useLanguage();
   const prefersReduced = useReducedMotion();
   const items = DISCIPLINES[locale];

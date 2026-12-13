@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
 import type { Locale, LocalizedText } from '@/data/site';
@@ -18,6 +19,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 const STORAGE_KEY = 'ahd_locale';
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const { DICTIONARY } = useStudio();
   const [locale, setLocaleState] = useState<Locale>('en');
 
   useEffect(() => {
@@ -81,7 +83,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       t: DICTIONARY[locale],
       pick,
     }),
-    [locale, setLocale, toggleLocale, pick]
+    [locale, setLocale, toggleLocale, pick, DICTIONARY]
   );
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

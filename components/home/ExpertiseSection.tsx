@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 import { Reveal } from '@/components/ui/Reveal';
 
 export function ExpertiseSection() {
+  const { services } = useStudio();
   const { t, pick } = useLanguage();
   const [activeId, setActiveId] = useState(services[0].id);
 

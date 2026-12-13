@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React from 'react';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ import { projects } from '@/data/projects';
 import { SocialLinksRow } from '@/components/ui/SocialLinksRow';
 
 export function Footer() {
+  const { projects, services, films, BRAND_ASSETS, additionalText } = useStudio();
   const { t, pick, locale, toggleLocale } = useLanguage();
 
   const scrollToTop = () => {
@@ -48,7 +50,7 @@ export function Footer() {
 
             <div className="mt-8 w-full">
               <p className="mb-3 text-[11px] tracking-[0.22em] uppercase text-[#777570]">
-                {locale === 'ar' ? 'وسائل التواصل والسوشيال ميديا' : 'Social & Direct Channels'}
+                {additionalText.Footer9[locale]}
               </p>
               <SocialLinksRow variant="compact" />
             </div>

@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
@@ -11,6 +12,7 @@ import { Lightbox } from '@/components/ui/Lightbox';
 import { ImageMaskReveal, Reveal } from '@/components/ui/Reveal';
 
 export function AboutPageClient() {
+  const { BRAND_ASSETS, PHILOSOPHY_PILLARS, additionalText } = useStudio();
   const { t, pick, locale } = useLanguage();
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
@@ -18,31 +20,23 @@ export function AboutPageClient() {
     {
       src: BRAND_ASSETS.sitePortraits.dressingRoom,
       alt:
-        locale === 'ar'
-          ? 'المهندس أحمد حسن خلال تفقد غرفة الملابس المضاءة بعد اكتمال التنفيذ'
-          : 'Eng. Ahmed Hassan inspecting completed backlit walk-in dressing room joinery',
+        additionalText.AboutPageClient15[locale],
       caption:
-        locale === 'ar'
-          ? '٠١ — معاينة تسليم غرفة الملابس المنفذة بالزجاج المدخن والإضاءة الرأسية'
-          : '01 — Handover inspection of smoked-glass backlit dressing cabinetry.',
+        additionalText.AboutPageClient16[locale],
       aspect: 'aspect-[4/5]',
     },
     {
       src: BRAND_ASSETS.sitePortraits.suiteInspection,
       alt:
-        locale === 'ar'
-          ? 'المهندس أحمد حسن داخل الجناح الرئيسي المكتمل'
-          : 'Eng. Ahmed Hassan inside the completed residential master suite',
+        additionalText.AboutPageClient17[locale],
       caption:
-        locale === 'ar'
-          ? '٠٢ — الجناح الرئيسي المكتمل بعد تنسيق الإضاءة والتجاليد والأثاث'
-          : '02 — Completed master bedroom suite following final lighting and finish check.',
+        additionalText.AboutPageClient18[locale],
       aspect: 'aspect-[16/10]',
     },
     {
       src: BRAND_ASSETS.sitePortraits.lounge,
-      alt: locale === 'ar' ? 'أحمد حسن في غرفة المعيشة' : 'Ahmed Hassan in the living room',
-      caption: locale === 'ar' ? '٠٣ — جلسة المعيشة' : '03 — Living room seating',
+      alt: additionalText.AboutPageClient19[locale],
+      caption: additionalText.AboutPageClient20[locale],
       aspect: 'aspect-[16/10]',
     },
   ];

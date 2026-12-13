@@ -1,4 +1,5 @@
 'use client';
+import { useStudio } from '@/components/Studio';
 
 import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -10,51 +11,12 @@ import { useLanguage } from '@/components/providers/LanguageProvider';
 import { Reveal } from '@/components/ui/Reveal';
 import { getChannelIcon } from '@/components/ui/SocialLinksRow';
 
-const SCOPE_OPTIONS = [
-  {
-    id: 'full-turnkey',
-    en: 'Full Design + 3D + Turnkey Execution',
-    ar: 'تصميم كامل + 3D + تشطيب وتنفيذ متكامل',
-  },
-  {
-    id: 'design-3d',
-    en: 'Interior Design & 3D Visualization',
-    ar: 'تصميم داخلي وتصور ثلاثي الأبعاد',
-  },
-  {
-    id: 'execution-only',
-    en: 'Finishing & Site Supervision',
-    ar: 'تشطيب وإشراف هندسي بالموقع',
-  },
-  {
-    id: 'consultation',
-    en: 'Architectural Consultation',
-    ar: 'استشارة تصميمية وهندسية',
-  },
-];
 
-const MOOD_OPTIONS = [
-  {
-    id: 'quiet-ivory',
-    en: 'Warm Ivory & Walnut Minimalism',
-    ar: 'عاجي دافئ وخشب الجوز الهادئ',
-    swatch: '#D8D1C6',
-  },
-  {
-    id: 'monolithic-stone',
-    en: 'Monolithic Stone & Dark Timber',
-    ar: 'حجر مونوليثي وأخشاب داكنة',
-    swatch: '#8B8378',
-  },
-  {
-    id: 'nocturnal-glass',
-    en: 'Nocturnal Smoked Glass & Warm LED',
-    ar: 'زجاج مدخن وإضاءة خطية دافئة',
-    swatch: '#27221E',
-  },
-];
+
+
 
 export function ContactPageClient() {
+  const { services, STUDIO_CONTACT, SCOPE_OPTIONS, MOOD_OPTIONS, additionalText, buildWhatsAppHref, getProjectBySlug } = useStudio();
   const { t, pick, locale } = useLanguage();
   const searchParams = useSearchParams();
 
@@ -98,15 +60,15 @@ export function ContactPageClient() {
     const moodItem = MOOD_OPTIONS.find((m) => m.id === selectedMood);
 
     const lines = [
-      locale === 'ar' ? 'موجز مشروع — أحمد حسن ديزاينز' : 'Project Brief — Ahmed Hassan Designs',
+      additionalText.ContactPageClient23[locale],
       name ? `${t.contactPage.name}: ${name}` : '',
       phone ? `${t.contactPage.phone}: ${phone}` : '',
       projectType ? `${t.contactPage.projectType}: ${projectType}` : '',
       scopeItem
-        ? `${locale === 'ar' ? 'نطاق العمل' : 'Scope'}: ${locale === 'ar' ? scopeItem.ar : scopeItem.en}`
+        ? `${additionalText.ContactPageClient24[locale]}: ${locale === 'ar' ? scopeItem.ar : scopeItem.en}`
         : '',
       moodItem
-        ? `${locale === 'ar' ? 'التوجه المعماري' : 'Atmosphere'}: ${locale === 'ar' ? moodItem.ar : moodItem.en}`
+        ? `${additionalText.ContactPageClient25[locale]}: ${locale === 'ar' ? moodItem.ar : moodItem.en}`
         : '',
       location ? `${t.contactPage.location}: ${location}` : '',
       area ? `${t.contactPage.area}: ${area}` : '',
@@ -277,12 +239,8 @@ export function ContactPageClient() {
                     )}
                     <span>
                       {copiedBrief
-                        ? locale === 'ar'
-                          ? 'تم نسخ الموجز'
-                          : 'Brief Copied'
-                        : locale === 'ar'
-                          ? 'نسخ نص الموجز للواتساب'
-                          : 'Copy Brief Summary'}
+                        ? additionalText.ContactPageClient26[locale]
+                        : additionalText.ContactPageClient27[locale]}
                     </span>
                   </button>
                 </div>
@@ -293,7 +251,7 @@ export function ContactPageClient() {
                 <div className="pb-8 hairline-b space-y-6">
                   <div>
                     <p className="text-xs tracking-[0.18em] uppercase text-[#B3AA9A]">
-                      {locale === 'ar' ? 'نطاق العمل المطلوب (اختياري)' : 'Desired Scope (Optional)'}
+                      {additionalText.ContactPageClient28[locale]}
                     </p>
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {SCOPE_OPTIONS.map((option) => {
@@ -320,7 +278,7 @@ export function ContactPageClient() {
 
                   <div>
                     <p className="text-xs tracking-[0.18em] uppercase text-[#B3AA9A]">
-                      {locale === 'ar' ? 'التوجه المعماري المفضل (اختياري)' : 'Preferred Material Atmosphere (Optional)'}
+                      {additionalText.ContactPageClient29[locale]}
                     </p>
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {MOOD_OPTIONS.map((mood) => {
@@ -515,7 +473,7 @@ export function ContactPageClient() {
                     >
                       <MessageCircle className="h-4 w-4 text-[#B3AA9A]" strokeWidth={1.5} />
                       <span>
-                        {locale === 'ar' ? 'إرسال مباشر عبر واتساب' : 'Send via WhatsApp'}
+                        {additionalText.ContactPageClient30[locale]}
                       </span>
                     </a>
                   ) : (
@@ -531,12 +489,8 @@ export function ContactPageClient() {
                       )}
                       <span>
                         {copiedBrief
-                          ? locale === 'ar'
-                            ? 'تم نسخ الموجز'
-                            : 'Brief Copied'
-                          : locale === 'ar'
-                            ? 'نسخ الموجز للمراسلة'
-                            : 'Copy Formatted Brief'}
+                          ? additionalText.ContactPageClient31[locale]
+                          : additionalText.ContactPageClient32[locale]}
                       </span>
                     </button>
                   )}
