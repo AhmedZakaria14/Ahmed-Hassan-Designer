@@ -266,6 +266,7 @@ export default function Editor() {
                         إضافة نسخة
                       </button>
                       <button
+                        className="removeItem"
                         disabled={x.length === 1}
                         onClick={() => {
                           if (confirm("حذف هذا العنصر من المسودة؟"))
@@ -393,6 +394,11 @@ export default function Editor() {
       </label>
     );
   }
+  function switchSection(next: string) {
+    select(next);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   return (
     <div className="studioAdmin" dir="rtl" lang="ar">
       {!doc ? (
@@ -404,7 +410,7 @@ export default function Editor() {
             task(() => login(f));
           }}
         >
-          <small>AHMED HASSAN DESIGNS</small>
+          <small dir="ltr">AHMED HASSAN DESIGNS</small>
           <h1>إدارة الموقع</h1>
           <label>
             البريد الإلكتروني
@@ -434,8 +440,20 @@ export default function Editor() {
       ) : (
         <>
           <header>
-            <div className="actions">
+            <div className="toolbar">
               <strong>إدارة الموقع · {rev}</strong>
+              <select
+                className="sectionPicker"
+                aria-label="اختر قسم التحرير"
+                value={section}
+                disabled={busy}
+                onChange={(event) => switchSection(event.target.value)}
+              >
+                {sections.map((key) => (
+                  <option key={key} value={key}>{labels[key]}</option>
+                ))}
+                <option value="security">تغيير كلمة المرور</option>
+              </select>
               <button
                 className="publish"
                 disabled={busy || !dirty}
@@ -443,6 +461,14 @@ export default function Editor() {
               >
                 حفظ ونشر
               </button>
+            </div>
+            <p role="status">
+              {busy
+                ? "جارٍ التنفيذ…"
+                : msg || (dirty ? "تعديلات غير منشورة" : "النسخة المنشورة")}
+            </p>
+          </header>
+          <nav aria-label="أدوات الإدارة" className="utilities">
               <a href="/" target="_blank" rel="noreferrer">
                 عرض الموقع ↗
               </a>
@@ -458,6 +484,7 @@ export default function Editor() {
                       .limit(30);
                     if (r.error) throw Error("تعذر قراءة السجل");
                     versions(r.data);
+                    window.scrollTo({ top: 0, behavior: "instant" });
                     say(
                       r.data.length
                         ? "اختر نسخة لاستعادتها كمسودة"
@@ -480,16 +507,11 @@ export default function Editor() {
               >
                 خروج
               </button>
-            </div>
-            <p role="status">
-              {busy
-                ? "جارٍ التنفيذ…"
-                : msg || (dirty ? "تعديلات غير منشورة" : "النسخة المنشورة")}
-            </p>
-          </header>
+          </nav>
           <fieldset disabled={busy}>
             {history.length > 0 && (
               <select
+                aria-label="استعادة نسخة سابقة"
                 value=""
                 onChange={(e) => {
                   const id = Number(e.target.value);
@@ -522,15 +544,12 @@ export default function Editor() {
                   <button
                     key={key}
                     aria-pressed={key === section}
-                    onClick={() => {
-                      select(key);
-                      window.scrollTo(0, 0);
-                    }}
+                    onClick={() => switchSection(key)}
                   >
                     {labels[key]}
                   </button>
                 ))}
-                <button onClick={() => select("security")}>
+                <button aria-pressed={section === "security"} onClick={() => switchSection("security")}>
                   تغيير كلمة المرور
                 </button>
               </aside>
